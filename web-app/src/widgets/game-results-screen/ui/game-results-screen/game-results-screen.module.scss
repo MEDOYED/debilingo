@@ -1,0 +1,123 @@
+.resultsScreen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px 16px 24px;
+  color: rgb(230, 235, 236);
+}
+
+.loading {
+  padding: 32px 16px;
+  text-align: center;
+  color: rgb(154, 164, 166);
+}
+
+.header {
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  margin-bottom: 6px;
+  font-size: 30px;
+  font-weight: 800;
+  color: rgb(255, 194, 61);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: rgb(154, 164, 166);
+}
+
+.stats {
+  display: flex;
+  padding: 18px 0;
+  border-radius: 20px;
+  background-color: rgb(22, 28, 30);
+}
+
+.statItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.statItemBorder {
+  border-left: 1px solid rgb(36, 45, 48);
+}
+
+.statValue {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.statText {
+  font-size: 12px;
+  color: rgb(154, 164, 166);
+}
+
+.xpCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background-color: rgb(22, 28, 30);
+}
+
+.xpCardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(154, 164, 166);
+}
+
+.xpRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.xpColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 90px;
+}
+
+.xpBefore {
+  font-size: 26px;
+  font-weight: 600;
+  color: rgb(154, 164, 166);
+}
+
+.xpNow {
+  font-size: 34px;
+  font-weight: 800;
+  color: rgb(255, 194, 61);
+}
+
+.xpText {
+  font-size: 12px;
+  color: rgb(154, 164, 166);
+}
+
+.arrow {
+  font-size: 26px;
+  color: rgb(154, 164, 166);
+}
+
+.buttonWrapper {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.buttonWrapper button {
+  width: 100%;
+  height: 52px;
+}
