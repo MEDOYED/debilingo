@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { convertTime } from "@shared/lib/time";
+
 import { getLocalDate } from "./get-local-date";
 
 import { generateHeatmapGrid } from "./generate-heatmap-grid";
@@ -52,11 +54,26 @@ export const ActivityHeatmap = ({ dailyStats }: ActivityHeatmapProps) => {
     (dayStats) => dayStats.date === selectedDate
   );
 
+  const selectedDayConvertedTime = convertTime(
+    timeCountInSelectedDate?.study_time_seconds || 0
+  );
+  const selectedDayConvertedTimeHours = `${selectedDayConvertedTime.hoursString !== "00" ? `${selectedDayConvertedTime.hoursString}h:` : ""}`;
+  const selectedDayConvertedTimeMinutes = `${selectedDayConvertedTime.minutesString !== "00" ? `${selectedDayConvertedTime.minutesString.replace("0", "")}m:` : ""}`;
+  const selectedDayConvertedTimeSeconds = `${selectedDayConvertedTime.secondsString !== "00" ? `${selectedDayConvertedTime.secondsString}s` : "0s"}`;
+
+  const selectedDayConvertedTimeString = `${selectedDayConvertedTimeHours}${selectedDayConvertedTimeMinutes}${selectedDayConvertedTimeSeconds}`;
+
   return (
     <section className={s.section}>
-      <div>
-        {selectedDate}: {timeCountInSelectedDate?.study_time_seconds || 0}{" "}
-        seconds
+      <div className={s.block}>
+        <div>
+          <span className={s.label}>date:</span>
+          <div className={s.dataText}>{selectedDate}</div>
+        </div>
+        <div>
+          <span className={s.label}>study time:</span>
+          <div className={s.dataText}>{selectedDayConvertedTimeString}</div>
+        </div>
       </div>
 
       <div
