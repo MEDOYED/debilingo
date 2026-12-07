@@ -29,7 +29,7 @@
 
   overflow-x: scroll;
   scroll-behavior: smooth;
-  padding-top: 30px;
+  padding-top: 15px;
 }
 
 .week {
@@ -41,8 +41,8 @@
 .day {
   position: relative;
 
-  width: 10px;
-  height: 10px;
+  width: 15px;
+  height: 15px;
   background-color: var(--md-sys-color-primary);
   border: 2px solid transparent;
 
