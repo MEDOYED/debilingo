@@ -11,13 +11,14 @@ type UpdatesData = {
 
 export const UPDATES_DATA: UpdatesData[] = [
   {
-    version: "0.11.5",
-    date: "28.11.2026",
-    manHours: "20",
+    version: "0.11.6",
+    date: "08.12.2026",
+    manHours: "21",
     features: ["Dictionary page: add search source word functionality"],
     improvements: [
       "Smooth rotation animation for chevron up/down on open/close state",
       "Reduce loading words time",
+      "Activity heatmap on home page: increase day square size by 50%, improve layout and styles for selected date and stydy time",
     ],
     fixes: [
       "Quiz Game: stop and reset timers after game is ended",
