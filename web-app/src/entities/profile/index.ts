@@ -6,4 +6,4 @@ export { useUpdateStudyActivity } from "./model/use-update-study-activity";
 export { LevelProgressBar } from "./ui/level-progress-bar/level-progress-bar";
 export { StreakIcon } from "./ui/streak-icon/streak-icon";
 
-export { levelXp } from "./lib/level";
+export { calculateLevelProgress } from "./lib/calculate-level-progress";
