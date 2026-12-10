@@ -28,7 +28,7 @@ export const levelXp = (totalXp?: number | null) => {
     // console.log(`--- end of loop ${i} ---`);
   }
 
-  let userXpOnCurrentLevel = totalUserXp;
+  const userXpOnCurrentLevel = totalUserXp;
 
   // console.log(`userXpOnCurrentLevel: ${userXpOnCurrentLevel}`);
 
@@ -57,5 +57,3 @@ export const levelXp = (totalXp?: number | null) => {
     needPercentageToNextLevel,
   };
 };
-
-export const needXp = () => {};
