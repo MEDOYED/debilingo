@@ -1,5 +1,5 @@
 export const calculateLevelProgress = (totalXp?: number | null) => {
-  if (!totalXp) return { currentLevel: 0 };
+  if (!totalXp) return { currentLevel: 0, progressPercent: "0" };
 
   // 1 lvl = 0-100
   // 2 lvl = 101-110
