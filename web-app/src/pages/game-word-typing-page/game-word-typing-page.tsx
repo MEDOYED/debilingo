@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 
+import { getDictionaries, useDictionariesStore } from "@entities/dictionary";
+import { GAME_DURATIONS } from "@shared/config/games";
+import type { GameScreen as GameScreenType } from "@shared/types";
+import { FilledButton } from "@shared/ui/buttons";
 import {
   DropdownSelect,
   type DropdownOption,
 } from "@shared/ui/dropdown-select";
-import { getDictionaries, useDictionariesStore } from "@entities/dictionary";
-import { FilledButton } from "@shared/ui/buttons";
 import { GameResultsScreen } from "@widgets/game-results-screen";
-import type { GameScreen as GameScreenType } from "@shared/types";
-import { GAME_DURATIONS } from "@shared/config/games";
 
-import { GameScreen } from "./ui/game-screen/game-screen";
 import s from "./game-word-typing-page.module.scss";
+import { GameScreen } from "./ui/game-screen/game-screen";
 
 type KeyboardOptions = "System keyboard" | "On-screen keyboard";
 
@@ -110,7 +110,10 @@ export const GameWordTypingPage = () => {
       )}
 
       {screen === "results" && (
-        <GameResultsScreen onPlayAgain={() => setScreen("game")} />
+        <GameResultsScreen
+          onPlayAgain={() => setScreen("game")}
+          onNavigateToSetupScreen={() => setScreen("setup")}
+        />
       )}
     </main>
   );

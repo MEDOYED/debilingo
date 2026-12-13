@@ -43,7 +43,10 @@ export const GameQuizPage = () => {
       )}
 
       {screen === "results" && (
-        <GameResultsScreen onPlayAgain={() => setScreen("game")} />
+        <GameResultsScreen
+          onPlayAgain={() => setScreen("game")}
+          onNavigateToSetupScreen={() => setScreen("setup")}
+        />
       )}
     </main>
   );
