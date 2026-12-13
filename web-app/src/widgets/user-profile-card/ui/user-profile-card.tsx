@@ -1,6 +1,6 @@
 import profileLogo from "/img/profile-logos/logo.webp";
 
-import { cn } from "@shared/lib/styles";
+import { cn } from "@uniprint/classnames";
 
 import {
   LAST_APP_VERSION,
@@ -8,8 +8,8 @@ import {
 } from "@features/show-update-description";
 
 import {
+  calculateLevelProgress,
   LevelProgressBar,
-  levelXp,
   StreakIcon,
   useProfileStore,
 } from "@entities/profile";
@@ -28,13 +28,13 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
   const { openUpdateDescriptionModal } = useUpdateDescriptionModalStore();
 
   const {
-    currentUserLevelXp,
-    needPercentageToNextLevel,
+    currentLevel,
+    neededPercentageForNextLevel,
     neededXpForNextLevel,
-    nextLevelXp,
-    percentageSuccess,
-    userXpOnCurrentLevel,
-  } = levelXp(profileData?.totalXp);
+    currentLevelMaxXp,
+    progressPercent,
+    currentLevelXp,
+  } = calculateLevelProgress(profileData?.totalXp);
 
   const { hoursString, minutesString, secondsString } = convertTime(
     profileData?.totalStudyTimeSeconds
@@ -75,18 +75,18 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
 
       {/* {profileData && ( */}
       <div className={s.progressBarCard}>
-        <div>{currentUserLevelXp} lvl </div>
+        <div>{currentLevel} lvl </div>
 
-        <LevelProgressBar />
+        <LevelProgressBar totalXp={profileData?.totalXp} />
 
         <div>
-          {userXpOnCurrentLevel} / {nextLevelXp}
+          {currentLevelXp} / {currentLevelMaxXp}
         </div>
       </div>
 
-      <div>Level completed by {percentageSuccess}%</div>
+      <div>Level completed by {progressPercent}%</div>
 
-      <div>The next level is left {needPercentageToNextLevel}%</div>
+      <div>The next level is left {neededPercentageForNextLevel}%</div>
 
       <div>The next level is left {neededXpForNextLevel}xp</div>
 

@@ -8,7 +8,7 @@ type ClassValue =
   | { [key: string]: any };
 
 /**
- * Do not use this function. Use cx instead
+ * Do not use this function. Use `import { cn } from "@uniprint/classnames";` instead
  * @deprecated
  */
 export function cn(...args: ClassValue[]): string {
