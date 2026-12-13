@@ -1,18 +1,19 @@
 import { cn } from "@uniprint/classnames";
 
+import { calculateLevelProgress } from "../../lib/calculate-level-progress";
+
 import s from "./level-progress-bar.module.scss";
 
-import { calculateLevelProgress } from "../../lib/calculate-level-progress";
-import { useProfileStore } from "../../model/profile-store";
-
 type LevelProgressBarProps = {
+  totalXp: number | null | undefined;
   className?: string;
 };
 
-export const LevelProgressBar = ({ className }: LevelProgressBarProps) => {
-  const { profileData } = useProfileStore();
-
-  const { progressPercent } = calculateLevelProgress(profileData?.totalXp);
+export const LevelProgressBar = ({
+  className,
+  totalXp,
+}: LevelProgressBarProps) => {
+  const { progressPercent } = calculateLevelProgress(totalXp);
 
   return (
     <div className={cn(s.levelProgressBar, className)}>

@@ -1,6 +1,6 @@
 import profileLogo from "/img/profile-logos/logo.webp";
 
-import { cn } from "@shared/lib/styles";
+import { cn } from "@uniprint/classnames";
 
 import {
   LAST_APP_VERSION,
@@ -77,7 +77,7 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
       <div className={s.progressBarCard}>
         <div>{currentLevel} lvl </div>
 
-        <LevelProgressBar />
+        <LevelProgressBar totalXp={profileData?.totalXp} />
 
         <div>
           {currentLevelXp} / {currentLevelMaxXp}
