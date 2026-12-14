@@ -35,5 +35,11 @@
     },
     //  When you select a folder from the suggestion list, enableFolderTrailingSlash: true automatically adds a / at the end and immediately opens the next list of files
     "path-autocomplete.enableFolderTrailingSlash": true
-  }
+  },
+
+  "somesass.scss.completion.suggestFromUseOnly": true,
+  "somesass.workspace.importAliases": {
+    "@shared/styles/": "/web-app/src/shared/styles/"
+  },
+  "somesass.scss.links.enabled": true
 }

@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@types/leaflet": "^1.9.22",
+    "@uniprint/classnames": "^1.0.0",
     "axios": "^1.12.2",
     "leaflet": "^1.9.4",
     "react": "^19.1.1",

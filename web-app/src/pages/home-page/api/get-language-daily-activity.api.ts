@@ -1,6 +1,6 @@
 import { apiClient } from "@shared/api";
 
-import type { LanguageDailyActivityData } from "./activity-heatmap/types";
+import type { LanguageDailyActivityData } from "../ui/activity-heatmap/types";
 
 type GetLanguageDailyActivityResponse = {
   success: boolean;
