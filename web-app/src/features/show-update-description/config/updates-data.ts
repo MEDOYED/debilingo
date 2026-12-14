@@ -11,9 +11,9 @@ type UpdatesData = {
 
 export const UPDATES_DATA: UpdatesData[] = [
   {
-    version: "0.11.7",
-    date: "08.12.2026",
-    manHours: "30",
+    version: "0.11.8",
+    date: "15.12.2026",
+    manHours: "31",
     features: ["Dictionary page: add search source word functionality"],
     improvements: [
       "Smooth rotation animation for chevron up/down on open/close state",
@@ -24,6 +24,7 @@ export const UPDATES_DATA: UpdatesData[] = [
     fixes: [
       "Quiz Game: stop and reset timers after game is ended",
       "Quiz Game: show correct XP (before/after game) on results screen",
+      "Home page: fix dispalyed minutes in activity heatmap's study timer. Bug: when user has 10m:33s that display 1m:33s. Now it display it correctly",
     ],
     contributors: ["Maksym Mokriakov", "stKomendant"],
   },
