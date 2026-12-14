@@ -58,7 +58,17 @@ export const ActivityHeatmap = ({ dailyStats }: ActivityHeatmapProps) => {
     timeCountInSelectedDate?.study_time_seconds || 0
   );
   const selectedDayConvertedTimeHours = `${selectedDayConvertedTime.hoursString !== "00" ? `${selectedDayConvertedTime.hoursString}h:` : ""}`;
-  const selectedDayConvertedTimeMinutes = `${selectedDayConvertedTime.minutesString !== "00" ? `${selectedDayConvertedTime.minutesString.replace("0", "")}m:` : ""}`;
+
+  let selectedDayConvertedTimeMinutes;
+  if (selectedDayConvertedTime.minutesString == "00") {
+    selectedDayConvertedTimeMinutes = "";
+  } else if (selectedDayConvertedTime.minutesString.startsWith("0")) {
+    selectedDayConvertedTimeMinutes =
+      selectedDayConvertedTime.minutesString.slice(1);
+  } else {
+    selectedDayConvertedTimeMinutes = `${selectedDayConvertedTime.minutesString}m:`;
+  }
+
   const selectedDayConvertedTimeSeconds = `${selectedDayConvertedTime.secondsString !== "00" ? `${selectedDayConvertedTime.secondsString}s` : "0s"}`;
 
   const selectedDayConvertedTimeString = `${selectedDayConvertedTimeHours}${selectedDayConvertedTimeMinutes}${selectedDayConvertedTimeSeconds}`;
