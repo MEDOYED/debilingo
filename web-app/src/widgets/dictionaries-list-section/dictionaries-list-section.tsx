@@ -1,17 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { cn } from "@uniprint/classnames";
 
-import {
-  getDictionaries,
-  deleteDictionary,
-  useDictionariesStore,
-} from "@entities/dictionary";
-import { cn } from "@shared/lib/styles";
+import { getDictionaries, useDictionariesStore } from "@entities/dictionary";
 import { FilledButton, TextButton } from "@shared/ui/buttons";
 import { Trash } from "@shared/ui/icons";
 
 import { useAddDictionaryStore } from "./model/use-add-dictionary-store";
 import { AddDictionaryCard } from "./ui/add-dictionary-card/add-dictionary-card";
+import { deleteDictionary } from "./api/delete-dictionary";
 
 import s from "./dictionaries-list-section.module.scss";
 

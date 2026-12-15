@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 import type { Dictionary } from "./dictionary-types";
-import { getDictionaries } from "../api/dictionary-api";
+import { getDictionaries } from "../api/det-dictionaries";
 
 type Store = {
   dictionaries: Dictionary[];
