@@ -1,10 +1,7 @@
+import { useState } from "react";
 import { cn } from "@uniprint/classnames";
 
-import {
-  getDictionaries,
-  createDictionary,
-  useDictionariesStore,
-} from "@entities/dictionary";
+import { getDictionaries, useDictionariesStore } from "@entities/dictionary";
 import { FilledButton, TextButton } from "@shared/ui/buttons";
 import {
   DropdownSelect,
@@ -12,11 +9,13 @@ import {
 } from "@shared/ui/dropdown-select";
 
 import { useAddDictionaryStore } from "../../model/use-add-dictionary-store";
-// import { LanguageField } from "../language-field/language-field";
+import {
+  createDictionary,
+  type CreateDictionaryRequest,
+} from "../../api/create-dictionary";
 
 import c from "../../styles/common.module.scss";
 import s from "./add-dictionary-card.module.scss";
-import { useState } from "react";
 
 const LANGUAGES_DROPDOWN_OPTIONS: DropdownOption[] = [
   {
@@ -43,14 +42,7 @@ export const AddDictionaryCard = () => {
   const [selectedTranslationLanguage, setSelectedTranslationLanguage] =
     useState<DropdownOption | null>(null);
 
-  const {
-    mainLanguage,
-    // setMainLanguage,
-    secondaryLanguage,
-    // setSecondaryLanguage,
-    closeCardCreateDictionary,
-    resetFields,
-  } = useAddDictionaryStore();
+  const { closeCardCreateDictionary } = useAddDictionaryStore();
 
   const { setDictionaries } = useDictionariesStore();
 
@@ -59,27 +51,26 @@ export const AddDictionaryCard = () => {
     setDictionaries(data);
   };
 
-  const data = {
-    name: `${mainLanguage} - ${secondaryLanguage}`,
-    main_language: mainLanguage,
-    secondary_language: secondaryLanguage,
-  };
-
   const handleCreateDictionary = async () => {
+    if (!selectedLearningLanguage || !selectedTranslationLanguage) return;
+
+    const data: CreateDictionaryRequest = {
+      name: `${selectedLearningLanguage.label} - ${selectedTranslationLanguage.label}`,
+      main_language: selectedLearningLanguage.value,
+      secondary_language: selectedTranslationLanguage.value,
+    };
+
     await createDictionary(data);
-    resetFields();
-    loadDictionaries();
+
+    setSelectedLearningLanguage(null);
+    setSelectedTranslationLanguage(null);
+
+    await loadDictionaries();
     closeCardCreateDictionary();
   };
 
   return (
     <li className={cn(c.card, c.cardInner, s.cardAddDictionary)}>
-      {/* <LanguageField
-        variant="main"
-        value={mainLanguage}
-        onChange={setMainLanguage}
-      /> */}
-
       <DropdownSelect
         dropdownItems={LANGUAGES_DROPDOWN_OPTIONS}
         label="Learning language"
@@ -97,12 +88,6 @@ export const AddDictionaryCard = () => {
         }
         selectedValue={selectedTranslationLanguage?.value ?? null}
       />
-
-      {/* <LanguageField
-        variant="secondary"
-        value={secondaryLanguage}
-        onChange={setSecondaryLanguage}
-      /> */}
 
       <div className={s.btnsWrapper}>
         <TextButton

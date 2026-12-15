@@ -7,19 +7,6 @@ export const getDictionaries = async (): Promise<Dictionary[]> => {
   return response.data;
 };
 
-export type CreateDictionaryRequest = {
-  name: string;
-  main_language: string;
-  secondary_language: string;
-};
-
-export const createDictionary = async (
-  data: CreateDictionaryRequest
-): Promise<Dictionary> => {
-  const response = await apiClient.post<Dictionary>("/dictionaries", data);
-  return response.data;
-};
-
 export const deleteDictionary = async (id: string): Promise<void> => {
   await apiClient.delete(`/dictionaries/${id}`);
 };
