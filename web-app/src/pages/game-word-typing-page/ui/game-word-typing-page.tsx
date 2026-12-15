@@ -4,14 +4,15 @@ import { getDictionaries, useDictionariesStore } from "@entities/dictionary";
 import { GAME_DURATIONS } from "@shared/config/games";
 import type { GameScreen as GameScreenType } from "@shared/types";
 import { FilledButton } from "@shared/ui/buttons";
+import { GameResultsScreen } from "@widgets/game-results-screen";
 import {
   DropdownSelect,
   type DropdownOption,
 } from "@shared/ui/dropdown-select";
-import { GameResultsScreen } from "@widgets/game-results-screen";
+
+import { GameScreen } from "./game-screen/game-screen";
 
 import s from "./game-word-typing-page.module.scss";
-import { GameScreen } from "./ui/game-screen/game-screen";
 
 type KeyboardOptions = "System keyboard" | "On-screen keyboard";
 

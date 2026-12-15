@@ -1,1 +1,1 @@
-export { GameWordTypingPage } from "./game-word-typing-page";
+export { GameWordTypingPage } from "./ui/game-word-typing-page";
