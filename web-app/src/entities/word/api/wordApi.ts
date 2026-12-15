@@ -1,6 +1,6 @@
 import { apiClient } from "@shared/api";
 
-import type { Word } from "../types/word-types";
+import type { Word } from "../model/word.types";
 
 /**
  *

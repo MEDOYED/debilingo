@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import type { Word } from "@entities/word";
+import type { Word } from "./word.types";
 
 type Store = {
   isOpenCardCreateWord: boolean;

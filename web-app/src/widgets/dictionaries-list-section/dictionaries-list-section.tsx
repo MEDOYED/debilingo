@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { cn } from "@uniprint/classnames";
 
-import {
-  getDictionaries,
-  deleteDictionary,
-  useDictionariesStore,
-} from "@entities/dictionary";
-import { cn } from "@shared/lib/styles";
+import { getDictionaries, useDictionariesStore } from "@entities/dictionary";
+import { useAddWordStore } from "@entities/word";
 import { FilledButton, TextButton } from "@shared/ui/buttons";
 import { Trash } from "@shared/ui/icons";
 
 import { useAddDictionaryStore } from "./model/use-add-dictionary-store";
 import { AddDictionaryCard } from "./ui/add-dictionary-card/add-dictionary-card";
+import { deleteDictionary } from "./api/delete-dictionary";
 
 import s from "./dictionaries-list-section.module.scss";
 
@@ -27,6 +25,8 @@ export const DictionariesListSection = ({
 
   const { isOpenCardCreateDictionary, openCardCreateDictionary } =
     useAddDictionaryStore();
+
+  const { openCardCreateWord } = useAddWordStore();
 
   useEffect(() => {
     loadDictionaries();
@@ -77,13 +77,13 @@ export const DictionariesListSection = ({
                   as="button"
                   onClick={() => setIdDeleteCardOpen(null)}
                 >
-                  Undo deletion
+                  Cancel deletion
                 </TextButton>
 
                 <FilledButton
                   as="button"
                   variant="error"
-                  onClick={() => handleDelete(idDeleteCardOpen!)} // ! --> idDeleteCardOpen !== null
+                  onClick={() => handleDelete(idDeleteCardOpen!)}
                 >
                   Confirm deletion
                 </FilledButton>
@@ -111,10 +111,9 @@ export const DictionariesListSection = ({
                 <div className={s.btnsWrapper}>
                   <TextButton
                     as="button"
-                    onClick={() => {}} // todo [28.03.2026]: on Click open modal for word creation after navigation to dictionary 0.3s
-                    // className={s.card__addWordButton}
+                    onClick={openCardCreateWord}
                   >
-                    Add a word
+                    Add word
                   </TextButton>
 
                   <TextButton

@@ -1,6 +1,6 @@
+import { cn } from "@uniprint/classnames";
 import { useEffect, useState } from "react";
 
-import { cn } from "@shared/lib/styles";
 import { DictionariesListSection } from "@widgets/dictionaries-list-section";
 import { UserProfileCard } from "@widgets/user-profile-card";
 

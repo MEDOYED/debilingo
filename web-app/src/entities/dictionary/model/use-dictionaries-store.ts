@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
-import { getDictionaries, type Dictionary } from "@entities/dictionary";
+import type { Dictionary } from "./dictionary-types";
+import { getDictionaries } from "../api/det-dictionaries";
 
 type Store = {
   dictionaries: Dictionary[];
