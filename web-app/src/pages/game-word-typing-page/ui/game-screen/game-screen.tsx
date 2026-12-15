@@ -186,6 +186,7 @@ export const GameScreen = ({
       <WordTypingInput
         answer={answer}
         setAnswer={setAnswer}
+        handleAnswer={handleAnswer}
       />
 
       <button

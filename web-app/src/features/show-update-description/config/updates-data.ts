@@ -11,19 +11,25 @@ type UpdatesData = {
 
 export const UPDATES_DATA: UpdatesData[] = [
   {
-    version: "0.11.7",
-    date: "08.12.2026",
-    manHours: "30",
-    features: ["Dictionary page: add search source word functionality"],
+    version: "0.11.9",
+    date: "15.12.2026",
+    manHours: "34",
+    features: [
+      "Dictionary page: add search source word functionality",
+      "Word Typing Game: check is word correct on Enter key down",
+    ],
     improvements: [
       "Smooth rotation animation for chevron up/down on open/close state",
       "Reduce loading words time",
       "Activity heatmap on home page: increase day square size by 50%, improve layout and styles for selected date and stydy time",
       "Game result screen: improve layout and styles",
+      "When you click on 'Add word' button on dictionary card you will be navigate into this dictionary page and create word modal was opened by default",
+      "Translate from ukrainian to english create new dictionary card",
     ],
     fixes: [
       "Quiz Game: stop and reset timers after game is ended",
       "Quiz Game: show correct XP (before/after game) on results screen",
+      "Home page: fix dispalyed minutes in activity heatmap's study timer. Bug: when user has 10m:33s that display 1m:33s. Now it display it correctly",
     ],
     contributors: ["Maksym Mokriakov", "stKomendant"],
   },

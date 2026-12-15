@@ -42,13 +42,17 @@ declare global {
   }
 }
 
+type WordTypingInputComponentProps = {
+  answer: string;
+  setAnswer: (value: React.SetStateAction<string>) => void;
+  handleAnswer: (value: string) => void;
+};
+
 const WordTypingInputComponent = ({
   answer,
   setAnswer,
-}: {
-  answer: string;
-  setAnswer: (value: React.SetStateAction<string>) => void;
-}) => {
+  handleAnswer,
+}: WordTypingInputComponentProps) => {
   const [isListening, setIsListening] = useState(false);
   const [error, setError] = useState("");
 
@@ -125,6 +129,11 @@ const WordTypingInputComponent = ({
           value={answer}
           onChange={(event) => setAnswer(event.target.value)}
           placeholder="Type the English word..."
+          onKeyDown={(e) =>
+            e.key === "Enter"
+              ? handleAnswer(answer)
+              : console.log("не натиснуто Enter")
+          }
         />
 
         <button

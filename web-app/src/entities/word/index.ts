@@ -16,6 +16,6 @@ export type {
   Example,
   Translation,
   Word,
-} from "./types/word-types";
+} from "./model/word.types";
 
 export { WordCard } from "./ui/word-card/word-card";
