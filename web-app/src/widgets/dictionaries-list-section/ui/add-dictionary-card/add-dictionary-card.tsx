@@ -94,14 +94,14 @@ export const AddDictionaryCard = () => {
           as="button"
           onClick={closeCardCreateDictionary}
         >
-          Відмінити
+          Cancel
         </TextButton>
 
         <FilledButton
           as="button"
           onClick={handleCreateDictionary}
         >
-          Створити
+          Create
         </FilledButton>
       </div>
     </li>

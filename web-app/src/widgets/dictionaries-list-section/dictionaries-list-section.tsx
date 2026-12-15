@@ -74,13 +74,13 @@ export const DictionariesListSection = ({
                   as="button"
                   onClick={() => setIdDeleteCardOpen(null)}
                 >
-                  Undo deletion
+                  Cancel deletion
                 </TextButton>
 
                 <FilledButton
                   as="button"
                   variant="error"
-                  onClick={() => handleDelete(idDeleteCardOpen!)} // ! --> idDeleteCardOpen !== null
+                  onClick={() => handleDelete(idDeleteCardOpen!)}
                 >
                   Confirm deletion
                 </FilledButton>
@@ -111,7 +111,7 @@ export const DictionariesListSection = ({
                     onClick={() => {}} // todo [28.03.2026]: on Click open modal for word creation after navigation to dictionary 0.3s
                     // className={s.card__addWordButton}
                   >
-                    Add a word
+                    Add word
                   </TextButton>
 
                   <TextButton
