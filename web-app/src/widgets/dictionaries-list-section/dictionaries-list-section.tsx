@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { cn } from "@uniprint/classnames";
 
 import { getDictionaries, useDictionariesStore } from "@entities/dictionary";
+import { useAddWordStore } from "@entities/word";
 import { FilledButton, TextButton } from "@shared/ui/buttons";
 import { Trash } from "@shared/ui/icons";
 
@@ -24,6 +25,8 @@ export const DictionariesListSection = ({
 
   const { isOpenCardCreateDictionary, openCardCreateDictionary } =
     useAddDictionaryStore();
+
+  const { openCardCreateWord } = useAddWordStore();
 
   useEffect(() => {
     loadDictionaries();
@@ -108,8 +111,7 @@ export const DictionariesListSection = ({
                 <div className={s.btnsWrapper}>
                   <TextButton
                     as="button"
-                    onClick={() => {}} // todo [28.03.2026]: on Click open modal for word creation after navigation to dictionary 0.3s
-                    // className={s.card__addWordButton}
+                    onClick={openCardCreateWord}
                   >
                     Add word
                   </TextButton>
