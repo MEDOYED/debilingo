@@ -20,6 +20,8 @@ export const UPDATES_DATA: UpdatesData[] = [
       "Reduce loading words time",
       "Activity heatmap on home page: increase day square size by 50%, improve layout and styles for selected date and stydy time",
       "Game result screen: improve layout and styles",
+      "When you click on 'Add word' button on dictionary card you will be navigate into this dictionary page and create word modal was opened by default",
+      "Translate from ukrainian to english create new dictionary card",
     ],
     fixes: [
       "Quiz Game: stop and reset timers after game is ended",
