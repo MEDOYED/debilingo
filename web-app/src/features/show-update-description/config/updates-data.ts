@@ -11,10 +11,13 @@ type UpdatesData = {
 
 export const UPDATES_DATA: UpdatesData[] = [
   {
-    version: "0.11.8",
+    version: "0.11.9",
     date: "15.12.2026",
-    manHours: "31",
-    features: ["Dictionary page: add search source word functionality"],
+    manHours: "34",
+    features: [
+      "Dictionary page: add search source word functionality",
+      "Word Typing Game: check is word correct on Enter key down",
+    ],
     improvements: [
       "Smooth rotation animation for chevron up/down on open/close state",
       "Reduce loading words time",
