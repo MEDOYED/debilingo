@@ -8,14 +8,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "debilingo-main\\.vercel\\.app"
         }
       ],
-      "destination": "https://debilingo.com/:path*",
+      "destination": "https://debilingo.com/$1",
       "permanent": true
     }
   ]
