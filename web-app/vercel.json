@@ -1,8 +1,22 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "debilingo-main\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://debilingo.com/:path*",
+      "permanent": true
     }
   ]
 }

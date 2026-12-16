@@ -11,6 +11,15 @@ type UpdatesData = {
 
 export const UPDATES_DATA: UpdatesData[] = [
   {
+    version: "1.0.0",
+    date: "16.12.2026",
+    manHours: "3",
+    features: ["debilingo.com domain"],
+    improvements: null,
+    fixes: null,
+    contributors: ["Maksym Mokriakov"],
+  },
+  {
     version: "0.11.9",
     date: "15.12.2026",
     manHours: "34",
