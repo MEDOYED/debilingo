@@ -6,17 +6,15 @@ import {
   LAST_APP_VERSION,
   useUpdateDescriptionModalStore,
 } from "@features/show-update-description";
-
 import {
   calculateLevelProgress,
   LevelProgressBar,
   StreakIcon,
   useProfileStore,
 } from "@entities/profile";
-
-import { convertTime } from "@shared/lib/time";
-
+import { convertSecondsToTimeString } from "@shared/lib/time";
 import { TextButton } from "@shared/ui/buttons";
+
 import s from "./user-profile-card.module.scss";
 
 type UserProfileCardProps = {
@@ -35,10 +33,6 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
     progressPercent,
     currentLevelXp,
   } = calculateLevelProgress(profileData?.totalXp);
-
-  const { hoursString, minutesString, secondsString } = convertTime(
-    profileData?.totalStudyTimeSeconds
-  );
 
   return (
     <div className={cn(s.UserProfileCard, className)}>
@@ -93,7 +87,10 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
       <div className={s.block}>
         <div className={s.label}>Study time</div>
         <div className={s.dataText}>
-          {hoursString} : {minutesString} : {secondsString}
+          {convertSecondsToTimeString({
+            timeInSeconds: profileData?.totalStudyTimeSeconds ?? 0,
+            format: "clockWithSpaces",
+          })}
         </div>
       </div>
     </div>
