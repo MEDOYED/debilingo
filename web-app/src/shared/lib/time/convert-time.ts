@@ -1,13 +1,7 @@
 /**
- * Converts a total number of seconds into hours, minutes, and remaining seconds.
+ * use ``` import { convertSecondsToTimeParts } from "@shared/lib/time"; ``` instead
  *
- * @param totalSeconds - The total number of seconds to convert.
- *
- * @returns An object  {
-      hoursString,
-      minutesString,
-      secondsString,
-    }; containing the equivalent hours, minutes and seconds. All values are string. 
+ * @deprecated
  */
 export const convertTime = (totalSeconds?: number) => {
   let hoursString: string;

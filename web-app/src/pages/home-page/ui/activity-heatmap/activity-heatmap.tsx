@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-import { convertTime } from "@shared/lib/time";
+import { convertSecondsToTimeString } from "@shared/lib/time";
 
 import { getLocalDate } from "./get-local-date";
-
 import { generateHeatmapGrid } from "./generate-heatmap-grid";
+import type { LanguageDailyActivityData } from "./types";
 
 import s from "./activity-heatmap.module.scss";
-
-import type { LanguageDailyActivityData } from "./types";
 
 type ActivityHeatmapProps = {
   dailyStats: LanguageDailyActivityData[];
@@ -54,25 +52,6 @@ export const ActivityHeatmap = ({ dailyStats }: ActivityHeatmapProps) => {
     (dayStats) => dayStats.date === selectedDate
   );
 
-  const selectedDayConvertedTime = convertTime(
-    timeCountInSelectedDate?.study_time_seconds || 0
-  );
-  const selectedDayConvertedTimeHours = `${selectedDayConvertedTime.hoursString !== "00" ? `${selectedDayConvertedTime.hoursString}h:` : ""}`;
-
-  let selectedDayConvertedTimeMinutes;
-  if (selectedDayConvertedTime.minutesString == "00") {
-    selectedDayConvertedTimeMinutes = "";
-  } else if (selectedDayConvertedTime.minutesString.startsWith("0")) {
-    selectedDayConvertedTimeMinutes =
-      selectedDayConvertedTime.minutesString.slice(1);
-  } else {
-    selectedDayConvertedTimeMinutes = `${selectedDayConvertedTime.minutesString}m:`;
-  }
-
-  const selectedDayConvertedTimeSeconds = `${selectedDayConvertedTime.secondsString !== "00" ? `${selectedDayConvertedTime.secondsString}s` : "0s"}`;
-
-  const selectedDayConvertedTimeString = `${selectedDayConvertedTimeHours}${selectedDayConvertedTimeMinutes}${selectedDayConvertedTimeSeconds}`;
-
   return (
     <section className={s.section}>
       <div className={s.block}>
@@ -82,7 +61,12 @@ export const ActivityHeatmap = ({ dailyStats }: ActivityHeatmapProps) => {
         </div>
         <div>
           <span className={s.label}>study time:</span>
-          <div className={s.dataText}>{selectedDayConvertedTimeString}</div>
+          <div className={s.dataText}>
+            {convertSecondsToTimeString({
+              timeInSeconds: timeCountInSelectedDate?.study_time_seconds || 0,
+              format: "compactWithUnitSuffixes",
+            })}
+          </div>
         </div>
       </div>
 
