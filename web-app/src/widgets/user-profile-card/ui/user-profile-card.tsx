@@ -6,18 +6,16 @@ import {
   LAST_APP_VERSION,
   useUpdateDescriptionModalStore,
 } from "@features/show-update-description";
-
 import {
   calculateLevelProgress,
-  LevelProgressBar,
+  LevelProgressCard,
   StreakIcon,
   useProfileStore,
 } from "@entities/profile";
+import { convertSecondsToTimeString } from "@shared/lib/time";
 
-import { convertTime } from "@shared/lib/time";
-
-import { TextButton } from "@shared/ui/buttons";
 import s from "./user-profile-card.module.scss";
+import { Clock } from "@shared/ui/icons";
 
 type UserProfileCardProps = {
   className?: string;
@@ -27,73 +25,64 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
   const { profileData } = useProfileStore();
   const { openUpdateDescriptionModal } = useUpdateDescriptionModalStore();
 
-  const {
-    currentLevel,
-    neededPercentageForNextLevel,
-    neededXpForNextLevel,
-    currentLevelMaxXp,
-    progressPercent,
-    currentLevelXp,
-  } = calculateLevelProgress(profileData?.totalXp);
-
-  const { hoursString, minutesString, secondsString } = convertTime(
-    profileData?.totalStudyTimeSeconds
-  );
+  const { currentLevel } = calculateLevelProgress(profileData?.totalXp);
 
   return (
     <div className={cn(s.UserProfileCard, className)}>
-      <div className={s.topRow}>
+      <div className={s.profileTopRow}>
         <div className={s.profileLogoAndName}>
-          <img
-            className={s.logo}
-            src={profileLogo}
-            alt=""
-          />
+          <div className={s.logoFrame}>
+            <img
+              className={s.logo}
+              src={profileLogo}
+              alt=""
+            />
+
+            <div className={s.logoLvl}>{currentLevel} </div>
+          </div>
+
           <div className={s.userInfo}>
-            <span className={s.firstName}>{profileData?.username}</span>
-            <span># {profileData?.userIdNumeric}</span>
+            <span className={s.username}>{profileData?.username}</span>
+            <span className={s.userId}># {profileData?.userIdNumeric}</span>
           </div>
         </div>
 
-        <TextButton
-          as="button"
+        <button
+          className={s.appVersion}
           onClick={openUpdateDescriptionModal}
         >
           v{LAST_APP_VERSION}
-        </TextButton>
+        </button>
+
+        <div className={s.circleBgElem}></div>
       </div>
 
-      {/* joined_at and streak */}
-      <div>
-        <StreakIcon />
-        <div>Daily streak: {profileData?.dailyStreak}</div>
-        <div>Joined at: {profileData?.createdAt?.slice(0, 10)}</div>
-      </div>
+      <LevelProgressCard totalXp={profileData?.totalXp} />
 
-      {/* xp (level, need t next level) */}
-      <div>Total xp: {profileData?.totalXp}</div>
-
-      {/* {profileData && ( */}
-      <div className={s.progressBarCard}>
-        <div>{currentLevel} lvl </div>
-
-        <LevelProgressBar totalXp={profileData?.totalXp} />
-
-        <div>
-          {currentLevelXp} / {currentLevelMaxXp}
+      <div className={s.studyTimeAndDailyStreakInfoCardsWrapper}>
+        <div className={s.card}>
+          <div className={s.label}>
+            <Clock />
+            <span>Study time</span>
+          </div>
+          <div className={s.dataText}>
+            {convertSecondsToTimeString({
+              timeInSeconds: profileData?.totalStudyTimeSeconds ?? 0,
+              format: "clockWithSpaces",
+            })}
+          </div>
         </div>
-      </div>
 
-      <div>Level completed by {progressPercent}%</div>
+        <div className={cn(s.card, s.dailyStreakCard)}>
+          <div className={s.label}>
+            <StreakIcon />
+            <span className={s.label}>Daily streak</span>
+          </div>
 
-      <div>The next level is left {neededPercentageForNextLevel}%</div>
-
-      <div>The next level is left {neededXpForNextLevel}xp</div>
-
-      <div className={s.block}>
-        <div className={s.label}>Study time</div>
-        <div className={s.dataText}>
-          {hoursString} : {minutesString} : {secondsString}
+          <span className={s.dataText}>
+            <span>{profileData?.dailyStreak}</span>
+            <span className={s.daysText}> days</span>
+          </span>
         </div>
       </div>
     </div>

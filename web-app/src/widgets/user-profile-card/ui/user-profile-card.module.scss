@@ -1,31 +1,105 @@
 .UserProfileCard {
   background-color: var(--md-sys-color-surface-container-low);
-  border-radius: 6px;
+  border-radius: 6px 6px 20px 20px;
   padding: 7px;
   margin-top: 7px;
-}
 
-.topRow {
-  display: flex;
-  justify-content: space-between;
-}
-
-.profileLogoAndName {
-  display: flex;
-  gap: 20px;
-}
-
-.logo {
-  max-width: 50px;
-  max-height: 50px;
-  object-fit: cover;
-
-  border-radius: 50%;
-}
-
-.userInfo {
   display: flex;
   flex-direction: column;
+  gap: 15px;
+}
+
+.profileTopRow {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+
+  padding: 20px 15px;
+  border-radius: 8px 8px 25px 8px;
+
+  .profileLogoAndName {
+    display: flex;
+    gap: 20px;
+  }
+
+  .logoFrame {
+    border-width: 4px;
+    border-style: double;
+    border-color: var(--md-sys-color-primary);
+
+    position: relative;
+
+    .logo {
+      max-width: 50px;
+      max-height: 50px;
+      object-fit: cover;
+
+      border-radius: 50%;
+    }
+
+    .logoLvl {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+
+      color: #fff;
+      text-shadow:
+        1px 1px 0px var(--md-sys-color-shadow),
+        -1px -1px 0px var(--md-sys-color-shadow);
+
+      font-size: 14px;
+    }
+  }
+
+  .userInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .username {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .userId {
+    font-size: 14px;
+  }
+
+  .appVersion {
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 20px;
+    padding: 5px;
+    background-color: color-mix(
+      in srgb,
+      var(--md-sys-color-primary-container) 50%,
+      transparent
+    );
+    color: var(--md-sys-color-on-primary-container);
+    z-index: 10;
+    height: fit-content;
+  }
+
+  .circleBgElem {
+    position: absolute;
+    right: -35px;
+    bottom: -45px;
+    width: 130px;
+    height: 130px;
+    z-index: 5;
+    background-color: color-mix(
+      in srgb,
+      var(--md-sys-color-secondary) 20%,
+      transparent
+    );
+    border-radius: 65px;
+  }
 }
 
 .progressBarCard {
@@ -33,18 +107,38 @@
   gap: 20px;
 }
 
-.block {
-  margin-top: 20px;
-  background-color: var(--md-sys-color-secondary-container);
-  border-radius: 7px;
-  padding: 8px;
+.studyTimeAndDailyStreakInfoCardsWrapper {
+  display: flex;
+  gap: 15px;
+}
+
+.card {
+  background-color: var(--md-sys-color-surface-container-high);
+  padding: 16px 12px;
+  border-radius: 20px;
+  min-width: fit-content;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 
   .label {
     opacity: 0.8;
+    display: flex;
+    gap: 5px;
+    align-items: flex-end;
   }
 
   .dataText {
     font-size: 28px;
     color: var(--md-sys-color-on-secondary-container);
+  }
+}
+
+.dailyStreakCard {
+  width: 100%;
+
+  .daysText {
+    font-size: 16px;
   }
 }

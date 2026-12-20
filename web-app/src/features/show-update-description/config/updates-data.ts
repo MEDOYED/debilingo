@@ -11,11 +11,11 @@ type UpdatesData = {
 
 export const UPDATES_DATA: UpdatesData[] = [
   {
-    version: "1.0.1",
+    version: "1.1.0",
     date: "19.12.2026",
-    manHours: "2",
+    manHours: "9",
     features: null,
-    improvements: null,
+    improvements: ["home page: improve user interface for profile card"],
     fixes: [
       "Home page: fix time displaying for time from 0 seconds to 10 minuter in activity heatmap",
     ],
