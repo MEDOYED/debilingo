@@ -62,8 +62,8 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
       <div className={s.studyTimeAndDailyStreakInfoCardsWrapper}>
         <div className={s.card}>
           <div className={s.label}>
-            <Clock />
-            <span>Study time</span>
+            <Clock className={s.icon} />
+            <span className={s.label}>Study time</span>
           </div>
           <div className={s.dataText}>
             {convertSecondsToTimeString({
@@ -75,7 +75,7 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
 
         <div className={cn(s.card, s.dailyStreakCard)}>
           <div className={s.label}>
-            <StreakIcon />
+            <StreakIcon className={s.icon} />
             <span className={s.label}>Daily streak</span>
           </div>
 

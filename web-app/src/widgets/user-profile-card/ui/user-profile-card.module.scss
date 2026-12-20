@@ -117,20 +117,27 @@
   padding: 16px 12px;
   border-radius: 20px;
   min-width: fit-content;
-  font-size: 16px;
+
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  .icon {
+    // from 300px to 350px
+    width: clamp(20px, calc(-4px + 8vw), 24px);
+    height: clamp(20px, calc(-4px + 8vw), 24px);
+  }
 
   .label {
     opacity: 0.8;
     display: flex;
     gap: 5px;
     align-items: flex-end;
+    font-size: clamp(14px, calc(2px + 4vw), 16px); // from 300px to 350px
   }
 
   .dataText {
-    font-size: 28px;
+    font-size: clamp(21px, calc(-21px + 14vw), 28px); // from 300px to 350px
     color: var(--md-sys-color-on-secondary-container);
   }
 }
