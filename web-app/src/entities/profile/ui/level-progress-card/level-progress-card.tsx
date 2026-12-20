@@ -1,4 +1,5 @@
 import { cn } from "@uniprint/classnames";
+import { useWindowSize } from "@shared/lib/responsive";
 
 import { LevelProgressBar } from "../level-progress-bar/level-progress-bar";
 import { calculateLevelProgress } from "../../lib/calculate-level-progress";
@@ -21,6 +22,8 @@ export const LevelProgressCard = ({
     neededXpForNextLevel,
   } = calculateLevelProgress(totalXp);
 
+  const { windowWidth } = useWindowSize();
+
   return (
     <div className={cn(s.card, className)}>
       <div className={s.levelRow}>
@@ -30,8 +33,9 @@ export const LevelProgressCard = ({
         </div>
 
         <div className={s.levelRowItem}>
-          {neededXpForNextLevel}xp ({neededPercentageForNextLevel}%) to level{" "}
-          {currentLevel + 1}
+          {neededXpForNextLevel} xp{" "}
+          {windowWidth > 320 && <span>({neededPercentageForNextLevel}%) </span>}
+          to level {currentLevel + 1}
         </div>
       </div>
 
