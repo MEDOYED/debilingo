@@ -8,13 +8,14 @@ import {
 } from "@features/show-update-description";
 import {
   calculateLevelProgress,
-  LevelProgressBar,
+  LevelProgressCard,
   StreakIcon,
   useProfileStore,
 } from "@entities/profile";
 import { convertSecondsToTimeString } from "@shared/lib/time";
 
 import s from "./user-profile-card.module.scss";
+import { Clock } from "@shared/ui/icons";
 
 type UserProfileCardProps = {
   className?: string;
@@ -24,18 +25,11 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
   const { profileData } = useProfileStore();
   const { openUpdateDescriptionModal } = useUpdateDescriptionModalStore();
 
-  const {
-    currentLevel,
-    neededPercentageForNextLevel,
-    neededXpForNextLevel,
-    currentLevelMaxXp,
-    progressPercent,
-    currentLevelXp,
-  } = calculateLevelProgress(profileData?.totalXp);
+  const { currentLevel } = calculateLevelProgress(profileData?.totalXp);
 
   return (
     <div className={cn(s.UserProfileCard, className)}>
-      <div className={s.topRow}>
+      <div className={s.profileTopRow}>
         <div className={s.profileLogoAndName}>
           <div className={s.logoFrame}>
             <img
@@ -63,40 +57,32 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
         <div className={s.circleBgElem}></div>
       </div>
 
-      {/* joined_at and streak */}
-      <div>
-        <StreakIcon />
-        <div>Daily streak: {profileData?.dailyStreak}</div>
-        <div>Joined at: {profileData?.createdAt?.slice(0, 10)}</div>
-      </div>
+      <LevelProgressCard totalXp={profileData?.totalXp} />
 
-      {/* xp (level, need t next level) */}
-      <div>Total xp: {profileData?.totalXp}</div>
-
-      {/* {profileData && ( */}
-      <div className={s.progressBarCard}>
-        <div>{currentLevel} lvl </div>
-
-        <LevelProgressBar totalXp={profileData?.totalXp} />
-
-        <div>
-          {currentLevelXp} / {currentLevelMaxXp}
+      <div className={s.studyTimeAndDailyStreakInfoCardsWrapper}>
+        <div className={s.card}>
+          <div className={s.label}>
+            <Clock />
+            <span>Study time</span>
+          </div>
+          <div className={s.dataText}>
+            {convertSecondsToTimeString({
+              timeInSeconds: profileData?.totalStudyTimeSeconds ?? 0,
+              format: "clockWithSpaces",
+            })}
+          </div>
         </div>
-      </div>
 
-      <div>Level completed by {progressPercent}%</div>
+        <div className={cn(s.card, s.dailyStreakCard)}>
+          <div className={s.label}>
+            <StreakIcon />
+            <span className={s.label}>Daily streak</span>
+          </div>
 
-      <div>The next level is left {neededPercentageForNextLevel}%</div>
-
-      <div>The next level is left {neededXpForNextLevel}xp</div>
-
-      <div className={s.block}>
-        <div className={s.label}>Study time</div>
-        <div className={s.dataText}>
-          {convertSecondsToTimeString({
-            timeInSeconds: profileData?.totalStudyTimeSeconds ?? 0,
-            format: "clockWithSpaces",
-          })}
+          <span className={s.dataText}>
+            <span>{profileData?.dailyStreak}</span>
+            <span className={s.daysText}> days</span>
+          </span>
         </div>
       </div>
     </div>

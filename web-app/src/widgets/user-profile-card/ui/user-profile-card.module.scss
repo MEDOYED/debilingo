@@ -1,11 +1,15 @@
 .UserProfileCard {
   background-color: var(--md-sys-color-surface-container-low);
-  border-radius: 6px;
+  border-radius: 6px 6px 20px 20px;
   padding: 7px;
   margin-top: 7px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
-.topRow {
+.profileTopRow {
   position: relative;
   overflow: hidden;
 
@@ -103,18 +107,38 @@
   gap: 20px;
 }
 
-.block {
-  margin-top: 20px;
-  background-color: var(--md-sys-color-secondary-container);
-  border-radius: 7px;
-  padding: 8px;
+.studyTimeAndDailyStreakInfoCardsWrapper {
+  display: flex;
+  gap: 15px;
+}
+
+.card {
+  background-color: var(--md-sys-color-surface-container-high);
+  padding: 16px 12px;
+  border-radius: 20px;
+  min-width: fit-content;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 
   .label {
     opacity: 0.8;
+    display: flex;
+    gap: 5px;
+    align-items: flex-end;
   }
 
   .dataText {
     font-size: 28px;
     color: var(--md-sys-color-on-secondary-container);
+  }
+}
+
+.dailyStreakCard {
+  width: 100%;
+
+  .daysText {
+    font-size: 16px;
   }
 }
