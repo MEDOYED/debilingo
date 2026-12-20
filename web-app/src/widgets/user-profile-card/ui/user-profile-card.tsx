@@ -13,7 +13,6 @@ import {
   useProfileStore,
 } from "@entities/profile";
 import { convertSecondsToTimeString } from "@shared/lib/time";
-import { TextButton } from "@shared/ui/buttons";
 
 import s from "./user-profile-card.module.scss";
 
@@ -38,23 +37,30 @@ export const UserProfileCard = ({ className }: UserProfileCardProps) => {
     <div className={cn(s.UserProfileCard, className)}>
       <div className={s.topRow}>
         <div className={s.profileLogoAndName}>
-          <img
-            className={s.logo}
-            src={profileLogo}
-            alt=""
-          />
+          <div className={s.logoFrame}>
+            <img
+              className={s.logo}
+              src={profileLogo}
+              alt=""
+            />
+
+            <div className={s.logoLvl}>{currentLevel} </div>
+          </div>
+
           <div className={s.userInfo}>
-            <span className={s.firstName}>{profileData?.username}</span>
-            <span># {profileData?.userIdNumeric}</span>
+            <span className={s.username}>{profileData?.username}</span>
+            <span className={s.userId}># {profileData?.userIdNumeric}</span>
           </div>
         </div>
 
-        <TextButton
-          as="button"
+        <button
+          className={s.appVersion}
           onClick={openUpdateDescriptionModal}
         >
           v{LAST_APP_VERSION}
-        </TextButton>
+        </button>
+
+        <div className={s.circleBgElem}></div>
       </div>
 
       {/* joined_at and streak */}
