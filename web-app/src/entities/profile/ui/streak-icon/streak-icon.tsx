@@ -1,6 +1,11 @@
-export const StreakIcon = () => {
+import type { IconProps } from "@shared/types";
+
+type StreakIconProps = Pick<IconProps, "className">;
+
+export const StreakIcon = ({ className }: StreakIconProps) => {
   return (
     <svg
+      className={className}
       width="24"
       height="24"
       viewBox="0 0 120 121"

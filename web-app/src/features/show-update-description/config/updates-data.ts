@@ -11,13 +11,14 @@ type UpdatesData = {
 
 export const UPDATES_DATA: UpdatesData[] = [
   {
-    version: "1.1.0",
-    date: "19.12.2026",
-    manHours: "9",
+    version: "1.1.1",
+    date: "20.12.2026",
+    manHours: "10",
     features: null,
     improvements: ["home page: improve user interface for profile card"],
     fixes: [
       "Home page: fix time displaying for time from 0 seconds to 10 minuter in activity heatmap",
+      "home page: profile card - daily streak card overflow on small screen 300px to 350px",
     ],
     contributors: ["Maksym Mokriakov"],
   },
