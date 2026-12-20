@@ -34,6 +34,10 @@ const LANGUAGES_DROPDOWN_OPTIONS: DropdownOption[] = [
     label: "polish",
     value: "polish",
   },
+  {
+    label: "russian",
+    value: "russian",
+  },
 ];
 
 export const AddDictionaryCard = () => {
