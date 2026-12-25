@@ -11,7 +11,7 @@ type UpdatesData = {
 
 export const UPDATES_DATA: UpdatesData[] = [
   {
-    version: "1.1.2",
+    version: "1.1.3",
     date: "20.12.2026",
     manHours: "10",
     features: null,
@@ -22,6 +22,7 @@ export const UPDATES_DATA: UpdatesData[] = [
     fixes: [
       "Home page: fix time displaying for time from 0 seconds to 10 minuter in activity heatmap",
       "home page: profile card - daily streak card overflow on small screen 300px to 350px",
+      "all web-aplication's pages: fix layout difference on different devices. Add one font Mulish and connect it, so now the size is the same on each phone and pc",
     ],
     contributors: ["Maksym Mokriakov"],
   },
