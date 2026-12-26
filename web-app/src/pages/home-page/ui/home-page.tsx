@@ -1,6 +1,8 @@
 import { cn } from "@uniprint/classnames";
 import { useEffect, useState } from "react";
 
+import { tempCoreCheck } from "@core/temp";
+
 import { DictionariesListSection } from "@widgets/dictionaries-list-section";
 import { UserProfileCard } from "@widgets/user-profile-card";
 
@@ -24,6 +26,10 @@ export const HomePage = () => {
 
     loadDailyActivity();
   }, []);
+
+  console.log(
+    tempCoreCheck({ label: "temp core check from web-app home page" })
+  );
 
   return (
     <div className={cn(s.pageHome, "container")}>
