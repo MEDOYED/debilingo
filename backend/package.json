@@ -9,7 +9,8 @@
     "build": "tsc && tsc-alias -p tsconfig.json",
     "db:migrate": "tsx db/migrate.ts",
     "start": "node dist/backend/src/server.js",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "vercel-build": "npm run build"
   },
   "keywords": [
     "express",
