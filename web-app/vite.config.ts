@@ -11,6 +11,9 @@ export default defineConfig({
   server: {
     port: 1414,
     allowedHosts: ["caffeinic-enriqueta-unevasive.ngrok-free.dev"],
+    fs: {
+      allow: [path.resolve(__dirname, "..")],
+    },
     proxy: {
       "/api": {
         target: "http://localhost:3001",
@@ -28,6 +31,7 @@ export default defineConfig({
       "@pages": path.resolve(__dirname, "src/pages"),
       "@shared": path.resolve(__dirname, "src/shared"),
       "@widgets": path.resolve(__dirname, "src/widgets"),
+      "@core": path.resolve(__dirname, "../core/src"),
     },
   },
   css: {

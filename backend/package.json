@@ -2,14 +2,15 @@
   "name": "debilingo-backend",
   "version": "1.0.0",
   "description": "Backend API for Debilingo word learning tracker",
-  "main": "dist/server.js",
+  "main": "dist/backend/src/server.js",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsc && tsc-alias -p tsconfig.json",
     "db:migrate": "tsx db/migrate.ts",
-    "start": "node dist/server.js",
-    "type-check": "tsc --noEmit"
+    "start": "node dist/backend/src/server.js",
+    "type-check": "tsc --noEmit",
+    "vercel-build": "npm run build"
   },
   "keywords": [
     "express",
@@ -37,6 +38,7 @@
     "@types/node": "^22.13.6",
     "@types/pg": "8.23.1",
     "supabase": "^3.2.0",
+    "tsc-alias": "^1.9.12",
     "tsx": "^4.19.2",
     "typescript": "^5.8.3"
   }
