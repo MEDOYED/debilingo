@@ -26,7 +26,6 @@
     "noUncheckedSideEffectImports": true,
 
     // paths
-    "baseUrl": ".",
     "paths": {
       "@app/*": ["src/app/*"],
       "@entities/*": ["src/entities/*"],
