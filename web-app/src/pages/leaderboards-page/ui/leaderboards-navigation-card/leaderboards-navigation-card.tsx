@@ -2,7 +2,7 @@ import { cn } from "@shared/lib/styles";
 
 import s from "./leaderboards-navigation-card.module.scss";
 
-import { useLeaderboardsNavigationStore } from "../model/use-leaderboards-navigation-store";
+import { useLeaderboardsNavigationStore } from "../../model/use-leaderboards-navigation-store";
 
 export const LeaderboardsNavigationCard = () => {
   const { activeNavItem, setActiveNavItem } = useLeaderboardsNavigationStore();

@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-import { LeaderboardsNavigationCard } from "./ui/leaderboards-navigation-card";
+import { LeaderboardsNavigationCard } from "./leaderboards-navigation-card/leaderboards-navigation-card";
+import { LeaderboardTable } from "./leaderboard/leaderboard";
 
-import { getLeaderboardTotalXp } from "./api/total-xp-api";
+import { getLeaderboardTotalXp } from "../api/total-xp-api";
 
-import type { Leaderboard } from "./model/types";
-import { LeaderboardTable } from "./ui/leaderboard/leaderboard";
+import type { Leaderboard } from "../model/types";
 
 export const LeaderboardsPage = () => {
   const [leaderboardData, setLeaderboardData] = useState<Leaderboard[] | null>(

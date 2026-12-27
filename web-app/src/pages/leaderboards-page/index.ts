@@ -1,1 +1,1 @@
-export { LeaderboardsPage } from "./leaderboards-page";
+export { LeaderboardsPage } from "./ui/leaderboards-page";
