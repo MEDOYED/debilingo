@@ -2,8 +2,6 @@ import cors from "cors";
 import dotenv from "dotenv";
 import express, { NextFunction, Request, Response } from "express";
 
-import { tempCoreCheck } from "@core/temp.js";
-
 // todo [19.11.2026]: refactor all routes to named export from default export
 import activityRoutes from "./routes/activity.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -21,8 +19,6 @@ import wordRoutes from "./routes/wordRoutes.js";
 import { languageDailyActivityRoutes } from "./routes/language-learning/language-daily-activity.routes.js";
 
 dotenv.config();
-
-console.log(tempCoreCheck({ label: "backend" }));
 
 export const app = express();
 
