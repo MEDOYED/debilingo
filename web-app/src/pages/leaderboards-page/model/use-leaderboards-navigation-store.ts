@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import type { LeaderboardsNavItems } from "./types";
+import type { LeaderboardsNavItems } from "../api/leaderboard.types";
 
 type Store = {
   activeNavItem: LeaderboardsNavItems;

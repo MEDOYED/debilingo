@@ -1,5 +1,5 @@
 import { convertTime } from "@shared/lib/time";
-import type { Leaderboard } from "../../model/types";
+import type { Leaderboard } from "../../api/leaderboard.types";
 import { useLeaderboardsNavigationStore } from "../../model/use-leaderboards-navigation-store";
 
 import s from "./leaderboard-table.module.scss";

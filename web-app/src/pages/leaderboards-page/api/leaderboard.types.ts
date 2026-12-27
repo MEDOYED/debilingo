@@ -5,11 +5,6 @@ export type LeaderboardsNavItems =
   | "weeklyStudyTime"
   | "weeklyXp";
 
-export type LeaderboardTotalXp = {
-  username: string;
-  totalXp: number;
-};
-
 export type Leaderboard = {
   avatar_key: string;
   daily_streak: number;

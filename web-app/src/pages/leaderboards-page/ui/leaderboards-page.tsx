@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { LeaderboardsNavigationCard } from "./leaderboards-navigation-card/leaderboards-navigation-card";
 import { LeaderboardTable } from "./leaderboard-table/leaderboard-table";
 
-import { getLeaderboardTotalXp } from "../api/total-xp-api";
+import { getAllTimeLeaderboard } from "../api/get-all-time-leaderboard";
 
-import type { Leaderboard } from "../model/types";
+import type { Leaderboard } from "../api/leaderboard.types";
 
 export const LeaderboardsPage = () => {
   const [leaderboardData, setLeaderboardData] = useState<Leaderboard[] | null>(
@@ -17,7 +17,7 @@ export const LeaderboardsPage = () => {
   }, []);
 
   const loadLeaderboard = async () => {
-    const data = await getLeaderboardTotalXp();
+    const data = await getAllTimeLeaderboard();
 
     console.log(data);
     setLeaderboardData(data);
