@@ -1,4 +1,5 @@
-import { convertTime } from "@shared/lib/time";
+import { convertSecondsToTimeString } from "@shared/lib/time";
+
 import type { Leaderboard } from "../../api/leaderboard.types";
 import { useLeaderboardsNavigationStore } from "../../model/use-leaderboards-navigation-store";
 
@@ -21,37 +22,33 @@ export const LeaderboardTable = ({ leaderboardData }: LeaderboardProps) => {
 
   return (
     <ul className={s.list}>
-      {leaderboardData.map((item, index) => {
-        const time =
-          activeNavItem === "totalStudyTime"
-            ? convertTime(item.total_study_time_seconds)
-            : null;
-        return (
-          <li
-            className={s.listItem}
-            key={index}
-          >
-            <div className={s.positonNumber}>{index + 1}</div>
-            <div className={s.username}>{item.username}</div>
-            {activeNavItem === "totalXp" && (
-              <div className={s.leaderboardValue}>{item.total_xp}</div>
-            )}
+      {leaderboardData.map((item, index) => (
+        <li
+          className={s.listItem}
+          key={index}
+        >
+          <div className={s.positonNumber}>{index + 1}</div>
+          <div className={s.username}>{item.username}</div>
+          {activeNavItem === "totalXp" && (
+            <div className={s.leaderboardValue}>{item.total_xp}</div>
+          )}
 
-            {activeNavItem === "totalStudyTime" && (
-              <div className={s.leaderboardValue}>
-                <p>
-                  {time?.hoursString}:{time?.minutesString}:
-                  {time?.secondsString}
-                </p>
-              </div>
-            )}
+          {activeNavItem === "totalStudyTime" && (
+            <div className={s.leaderboardValue}>
+              <p>
+                {convertSecondsToTimeString({
+                  timeInSeconds: item.total_study_time_seconds,
+                  format: "clock",
+                })}
+              </p>
+            </div>
+          )}
 
-            {activeNavItem === "dailyStreak" && (
-              <div className={s.leaderboardValue}>{item.daily_streak}</div>
-            )}
-          </li>
-        );
-      })}
+          {activeNavItem === "dailyStreak" && (
+            <div className={s.leaderboardValue}>{item.daily_streak}</div>
+          )}
+        </li>
+      ))}
     </ul>
   );
 };
