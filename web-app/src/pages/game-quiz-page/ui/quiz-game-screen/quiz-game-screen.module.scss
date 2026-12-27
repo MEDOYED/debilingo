@@ -3,8 +3,9 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 50px 20px 150px 20px;
+  padding: 50px 20px 15px 20px;
   min-height: calc(100dvh - 50px);
+  gap: 15px;
 }
 
 .infoContainer {
@@ -88,7 +89,7 @@
 
 .answers {
   width: 150px;
-  min-height: 50px;
+  height: 100px;
   padding: 0 16px;
   overflow-wrap: break-word;
   padding: 10px;
