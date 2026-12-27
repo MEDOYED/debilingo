@@ -1,4 +1,4 @@
-import { cn } from "@shared/lib/styles";
+import { cn } from "@uniprint/classnames";
 
 import s from "./leaderboards-navigation-card.module.scss";
 
