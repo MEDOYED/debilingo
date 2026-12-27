@@ -185,6 +185,11 @@ export const QuizGameScreen = ({
     }
   };
 
+  const getFontSize = (text: string) => {
+    if (text.length > 70) return "12px";
+    if (text.length > 40) return "16px";
+  };
+
   return currentWord ? (
     <div className={s.container}>
       <div className={s.infoContainer}>
@@ -222,6 +227,7 @@ export const QuizGameScreen = ({
             className={`${s.answers} ${answerCorrect && answer === correctAnswer ? s.correct : ""}
                ${incorrectAnswer === answer ? `${s.incorrect}` : ""}`}
             onClick={() => handleAnswer(answer)}
+            style={{ fontSize: getFontSize(answer) }}
           >
             {answer}
           </button>
