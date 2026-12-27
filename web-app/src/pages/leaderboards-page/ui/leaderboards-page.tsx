@@ -1,9 +1,7 @@
-// import s from "./leaderboards-page.module.scss";
-
 import { useEffect, useState } from "react";
 
 import { LeaderboardsNavigationCard } from "./leaderboards-navigation-card/leaderboards-navigation-card";
-import { LeaderboardTable } from "./leaderboard/leaderboard";
+import { LeaderboardTable } from "./leaderboard-table/leaderboard-table";
 
 import { getLeaderboardTotalXp } from "../api/total-xp-api";
 

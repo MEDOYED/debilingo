@@ -2,7 +2,7 @@ import { convertTime } from "@shared/lib/time";
 import type { Leaderboard } from "../../model/types";
 import { useLeaderboardsNavigationStore } from "../../model/use-leaderboards-navigation-store";
 
-import s from "./leaderboard.module.scss";
+import s from "./leaderboard-table.module.scss";
 
 type LeaderboardProps = {
   leaderboardData: Leaderboard[] | null;
