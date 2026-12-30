@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { cn } from "@uniprint/classnames";
 
 import { useUpdateStudyActivity } from "@entities/profile";
 import { useStudySessionStore } from "@entities/study-session";
@@ -185,9 +186,9 @@ export const QuizGameScreen = ({
     }
   };
 
-  const getFontSize = (text: string) => {
-    if (text.length > 70) return "12px";
-    if (text.length > 40) return "16px";
+  const getFontSizeClass = (text: string) => {
+    if (text.length > 70) return s.longAnswer;
+    if (text.length > 40) return s.mediumAnswer;
   };
 
   return currentWord ? (
@@ -207,7 +208,7 @@ export const QuizGameScreen = ({
       </div>
 
       <div
-        className={`${s.card} ${answerCorrect ? s.correctCard : ""} ${incorrectAnswer ? s.incorrectCard : ""}`}
+        className={cn(s.card, answerCorrect && s.correctCard, incorrectAnswer && s.incorrectCard)}
       >
         <p className={s.cardText}>{currentWord.source_word}</p>
         <button
@@ -224,10 +225,12 @@ export const QuizGameScreen = ({
           <button
             disabled={answerCorrect}
             key={index}
-            className={`${s.answers} ${answerCorrect && answer === correctAnswer ? s.correct : ""}
-               ${incorrectAnswer === answer ? `${s.incorrect}` : ""}`}
+            className={cn(s.answers,
+            answerCorrect && answer === correctAnswer && s.correct,
+            incorrectAnswer === answer && s.incorrect,
+            getFontSizeClass(answer)          
+          )}
             onClick={() => handleAnswer(answer)}
-            style={{ fontSize: getFontSize(answer) }}
           >
             {answer}
           </button>
